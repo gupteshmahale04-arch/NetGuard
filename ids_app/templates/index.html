@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetGuard · Intrusion Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>NetGuard</h1>
+        <p> network intrusion detector</p>
+      </div>
+    </div>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking model…</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="single" role="tab">Single flow</button>
+    <button class="tab" data-tab="batch" role="tab">Batch CSV</button>
+    <button class="tab" data-tab="live" role="tab">Live monitor <span class="badge" id="liveBadge" hidden>0</span></button>
+  </nav>
+
+  <main>
+    <!-- SINGLE -->
+    <section id="tab-single" class="tabpanel active">
+      <div class="layout">
+        <form id="flowForm" class="card form" autocomplete="off">
+          <div class="samples">
+            <span class="label">Load a sample flow</span>
+            <div id="sampleButtons" class="chips"></div>
+          </div>
+          <div id="fields"></div>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="predictBtn">Analyze flow</button>
+            <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <aside class="card result" id="resultCard" aria-live="polite">
+          <div class="empty" id="empty">
+            <div class="radar" aria-hidden="true"></div>
+            <p>Enter flow features or load a sample, then press <b>Analyze flow</b>.</p>
+          </div>
+          <div id="resultBody" hidden>
+            <span class="label">Verdict</span>
+            <div class="verdict" id="verdict">—</div>
+            <div class="conf"><span id="confText">0%</span> confidence</div>
+            <p class="desc" id="verdictDesc"></p>
+            <span class="label">Class probabilities</span>
+            <div id="bars"></div>
+          </div>
+          <div class="error" id="error" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BATCH -->
+    <section id="tab-batch" class="tabpanel">
+      <div class="card batch">
+        <h2>Classify a CSV of flows</h2>
+        <p class="muted">The file needs the same feature columns as the training dataset (a <code>label</code> column is ignored). Max 5,000 rows.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="csvFile" accept=".csv" hidden>
+          <span id="dropText">Drop a CSV here or <u>browse</u></span>
+        </label>
+        <button class="btn primary" id="batchBtn" disabled>Run batch</button>
+        <div class="error" id="batchError" hidden></div>
+        <div id="batchOut" hidden>
+          <div class="summary" id="summary"></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Row</th><th>Prediction</th><th>Confidence</th></tr></thead>
+              <tbody id="batchRows"></tbody>
+            </table>
+          </div>
+          <p class="muted small" id="batchNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section id="tab-live" class="tabpanel">
+      <div class="card live">
+        <div class="livebar">
+          <div class="field"><label for="mode">Mode</label>
+            <select id="mode"><option value="live">Live capture (my network)</option><option value="demo">Demo (simulated traffic)</option></select></div>
+          <div class="field" id="ifaceWrap"><label for="iface">Network interface</label>
+            <select id="iface"><option value="">Default (auto)</option></select></div>
+          <div class="field"><label for="thr">Alert threshold: <b id="thrVal">60</b>%</label>
+            <input type="range" id="thr" min="30" max="100" value="60"></div>
+          <div class="livebtns">
+            <button class="btn primary" id="liveStart">Start monitoring</button>
+            <button class="btn ghost" id="liveClear">Clear</button>
+          </div>
+        </div>
+        <p class="muted small" id="liveHint">Live capture reads packets from your Wi-Fi/Ethernet adapter. Run the server as <b>Administrator/root</b> (Windows also needs <b>Npcap</b>). Only monitor networks you own or are allowed to test.</p>
+        <div class="error" id="liveError" hidden></div>
+        <div id="alertBanner" class="banner" hidden></div>
+        <div class="summary" id="liveStats"></div>
+        <div class="tablewrap tall">
+          <table>
+            <thead><tr><th>Time</th><th>Source</th><th>Destination</th><th>Svc</th><th>Pkts</th><th>Verdict</th><th>Conf.</th></tr></thead>
+            <tbody id="liveRows"></tbody>
+          </table>
+        </div>
+        <p class="muted small">Alerts are also written to <code>alerts.log</code>. Allow browser notifications for pop-up alerts.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Model: KNeighborsClassifier (k=3, distance-weighted) · StandardScaler + OneHotEncoder pipeline</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+ "duration": {
+  "min": 0.0,
+  "max": 97.31
+ },
+ "src_bytes": {
+  "min": 2.3,
+  "max": 148463.58
+ },
+ "dst_bytes": {
+  "min": 0.18,
+  "max": 1109139.35
+ },
+ "packets_fwd": {
+  "min": 1.0,
+  "max": 171.0
+ },
+ "packets_bwd": {
+  "min": 0.0,
+  "max": 37.0
+ },
+ "syn_count": {
+  "min": 0.0,
+  "max": 96.0
+ },
+ "rst_count": {
+  "min": 0.0,
+  "max": 21.0
+ },
+ "failed_logins": {
+  "min": 0.0,
+  "max": 31.0
+ },
+ "connection_count": {
+  "min": 1.0,
+  "max": 340.0
+ },
+ "srv_count": {
+  "min": 1.0,
+  "max": 319.0
+ },
+ "serror_rate": {
+  "min": 0.0,
+  "max": 0.999
+ },
+ "rerror_rate": {
+  "min": 0.0,
+  "max": 0.989
+ },
+ "same_srv_rate": {
+  "min": 0.0,
+  "max": 1.0
+ },
+ "diff_srv_rate": {
+  "min": 0.0,
+  "max": 0.998
+ },
+ "dst_host_count": {
+  "min": 1.0,
+  "max": 59.0
+ },
+ "unique_ports_contacted": {
+  "min": 1.0,
+  "max": 129.0
+ },
+ "login_success": {
+  "min": 0.0,
+  "max": 1.0
+ },
+ "avg_packet_size": {
+  "min": 0.06,
+  "max": 36999.25
+ },
+ "flow_bytes_per_sec": {
+  "min": 2.81,
+  "max": 14115241.89
+ },
+ "flow_packets_per_sec": {
+  "min": 0.26,
+  "max": 16100.0
+ }
+}

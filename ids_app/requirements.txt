@@ -1,0 +1,6 @@
+flask>=3.0
+scikit-learn==1.5.2
+numpy<2.2
+pandas>=2.2
+joblib>=1.4
+scapy>=2.5
